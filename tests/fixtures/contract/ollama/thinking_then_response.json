@@ -1,0 +1,40 @@
+{
+  "id": "thinking_then_response",
+  "description": "TTFT counts thinking; first_visible counts only response text.",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 100,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiIiwgInRoaW5raW5nIjogIkxldCBtZSJ9Cg=="
+    },
+    {
+      "t_ms": 160,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiIiwgInRoaW5raW5nIjogIiB0aGluay4ifQo="
+    },
+    {
+      "t_ms": 400,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiQW5zd2VyIn0K"
+    },
+    {
+      "t_ms": 1000,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMVoiLCAicmVzcG9uc2UiOiAiIiwgImRvbmUiOiB0cnVlLCAiZG9uZV9yZWFzb24iOiAic3RvcCIsICJ0b3RhbF9kdXJhdGlvbiI6IDI1MDAwMDAwMDAsICJsb2FkX2R1cmF0aW9uIjogMzAwMDAwMDAwLCAicHJvbXB0X2V2YWxfY291bnQiOiA0MCwgInByb21wdF9ldmFsX2R1cmF0aW9uIjogMjAwMDAwMDAwLCAiZXZhbF9jb3VudCI6IDUwLCAiZXZhbF9kdXJhdGlvbiI6IDEwMDAwMDAwMDB9Cg=="
+    }
+  ],
+  "expected": {
+    "status": "ok",
+    "stop_reason": "stop",
+    "error_code": null,
+    "response_text": "Answer",
+    "thinking_text": "Let me think.",
+    "metrics": {
+      "ttft_ms": 100,
+      "first_visible_ms": 400,
+      "e2e_ms": 1000,
+      "load_ms": 300.0,
+      "prompt_tokens": 40,
+      "output_tokens": 50,
+      "prefill_tps": 200.0,
+      "decode_tps": 50.0
+    }
+  }
+}

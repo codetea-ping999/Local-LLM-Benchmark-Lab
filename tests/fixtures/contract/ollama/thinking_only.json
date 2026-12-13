@@ -1,0 +1,32 @@
+{
+  "id": "thinking_only",
+  "description": "The model only emits thinking; first_visible is null (not 0).",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 90,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiIiwgInRoaW5raW5nIjogImhtbSJ9Cg=="
+    },
+    {
+      "t_ms": 800,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMVoiLCAicmVzcG9uc2UiOiAiIiwgImRvbmUiOiB0cnVlLCAiZG9uZV9yZWFzb24iOiAibGVuZ3RoIiwgInRvdGFsX2R1cmF0aW9uIjogMjUwMDAwMDAwMCwgImxvYWRfZHVyYXRpb24iOiAzMDAwMDAwMDAsICJwcm9tcHRfZXZhbF9jb3VudCI6IDQwLCAicHJvbXB0X2V2YWxfZHVyYXRpb24iOiAyMDAwMDAwMDAsICJldmFsX2NvdW50IjogNTAsICJldmFsX2R1cmF0aW9uIjogMTAwMDAwMDAwMH0K"
+    }
+  ],
+  "expected": {
+    "status": "ok",
+    "stop_reason": "length",
+    "error_code": null,
+    "response_text": "",
+    "thinking_text": "hmm",
+    "metrics": {
+      "ttft_ms": 90,
+      "first_visible_ms": null,
+      "e2e_ms": 800,
+      "load_ms": 300.0,
+      "prompt_tokens": 40,
+      "output_tokens": 50,
+      "prefill_tps": 200.0,
+      "decode_tps": 50.0
+    }
+  }
+}

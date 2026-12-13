@@ -1,0 +1,32 @@
+{
+  "id": "done_without_trailing_newline",
+  "description": "The last line has no newline but is complete JSON; accept it at EOF.",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 100,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAieCJ9Cg=="
+    },
+    {
+      "t_ms": 500,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMVoiLCAicmVzcG9uc2UiOiAiIiwgImRvbmUiOiB0cnVlLCAiZG9uZV9yZWFzb24iOiAic3RvcCIsICJ0b3RhbF9kdXJhdGlvbiI6IDI1MDAwMDAwMDAsICJsb2FkX2R1cmF0aW9uIjogMzAwMDAwMDAwLCAicHJvbXB0X2V2YWxfY291bnQiOiA0MCwgInByb21wdF9ldmFsX2R1cmF0aW9uIjogMjAwMDAwMDAwLCAiZXZhbF9jb3VudCI6IDUwLCAiZXZhbF9kdXJhdGlvbiI6IDEwMDAwMDAwMDB9"
+    }
+  ],
+  "expected": {
+    "status": "ok",
+    "stop_reason": "stop",
+    "error_code": null,
+    "response_text": "x",
+    "thinking_text": "",
+    "metrics": {
+      "ttft_ms": 100,
+      "first_visible_ms": 100,
+      "e2e_ms": 500,
+      "load_ms": 300.0,
+      "prompt_tokens": 40,
+      "output_tokens": 50,
+      "prefill_tps": 200.0,
+      "decode_tps": 50.0
+    }
+  }
+}

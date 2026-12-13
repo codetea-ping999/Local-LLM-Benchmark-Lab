@@ -1,0 +1,22 @@
+{
+  "id": "missing_done",
+  "description": "Connection closes before a done chunk: not a success, no speed metrics.",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 100,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAicGFydGlhbCJ9Cg=="
+    },
+    {
+      "t_ms": 200,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiIGFuc3dlciJ9Cg=="
+    }
+  ],
+  "expected": {
+    "status": "error",
+    "error_code": "incomplete_stream",
+    "metrics": {
+      "e2e_ms": null
+    }
+  }
+}

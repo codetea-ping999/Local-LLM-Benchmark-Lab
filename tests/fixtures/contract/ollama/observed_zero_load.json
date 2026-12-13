@@ -1,0 +1,32 @@
+{
+  "id": "observed_zero_load",
+  "description": "load_duration reported as 0 is an observed zero and stays 0.0 (not null).",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 100,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAieCJ9Cg=="
+    },
+    {
+      "t_ms": 400,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMVoiLCAicmVzcG9uc2UiOiAiIiwgImRvbmUiOiB0cnVlLCAiZG9uZV9yZWFzb24iOiAic3RvcCIsICJ0b3RhbF9kdXJhdGlvbiI6IDI1MDAwMDAwMDAsICJsb2FkX2R1cmF0aW9uIjogMCwgInByb21wdF9ldmFsX2NvdW50IjogNDAsICJwcm9tcHRfZXZhbF9kdXJhdGlvbiI6IDIwMDAwMDAwMCwgImV2YWxfY291bnQiOiA1MCwgImV2YWxfZHVyYXRpb24iOiAxMDAwMDAwMDAwfQo="
+    }
+  ],
+  "expected": {
+    "status": "ok",
+    "stop_reason": "stop",
+    "error_code": null,
+    "response_text": "x",
+    "thinking_text": "",
+    "metrics": {
+      "ttft_ms": 100,
+      "first_visible_ms": 100,
+      "e2e_ms": 400,
+      "load_ms": 0.0,
+      "prompt_tokens": 40,
+      "output_tokens": 50,
+      "prefill_tps": 200.0,
+      "decode_tps": 50.0
+    }
+  }
+}
