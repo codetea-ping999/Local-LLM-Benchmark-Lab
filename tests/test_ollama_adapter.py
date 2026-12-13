@@ -84,6 +84,15 @@ class AdapterTest(unittest.TestCase):
     def test_invalid_ndjson(self):
         self.assertFails("invalid_stream", [b"{not json}\n"])
 
+    def test_truncated_final_line_is_incomplete(self):
+        done = b"".join(ndjson(done_chunk()))
+        self.assertFails("incomplete_stream", ndjson({"response": "a", "done": False}) + [done[:20]])
+
+    def test_complete_final_line_without_newline_succeeds(self):
+        done = b"".join(ndjson(done_chunk())).rstrip(b"\n")
+        obs = self.measure(ndjson({"response": "a", "done": False}) + [done])
+        self.assertIsNotNone(obs.done_at)
+
     def test_deadline_is_overall_not_per_read(self):
         # Each read is fast, but the total exceeds the deadline.
         scenario = []
