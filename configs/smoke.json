@@ -1,0 +1,18 @@
+{
+  "schema_version": "experiment-v1",
+  "experiment_id": "smoke-qwen3-8b",
+  "engine": {"name": "ollama", "base_url": "http://127.0.0.1:11434"},
+  "model": "qwen3:8b",
+  "workload": {
+    "id": "smoke-ja-short",
+    "version": "1",
+    "prompt": "日本の四季について、それぞれ一文で説明してください。"
+  },
+  "options": {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 128},
+  "think": false,
+  "cache_policy": "unknown",
+  "warmup": 1,
+  "repeats": 5,
+  "timeout_s": 300,
+  "machine_alias": "pc-a"
+}
