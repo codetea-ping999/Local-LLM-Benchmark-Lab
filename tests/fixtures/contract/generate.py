@@ -182,7 +182,7 @@ case(
 
 # 7. UTF-8 multibyte char split across reads
 _l2 = line(part(response="日本語"))
-_cut = _l2.index("本".encode("utf-8")) + 1  # cut inside the 3-byte char
+_cut = _l2.index("本".encode()) + 1  # cut inside the 3-byte char
 case(
     "utf8_split_across_chunks",
     "A multi-byte UTF-8 character is split between reads and must decode intact.",
@@ -295,7 +295,7 @@ case(
         chunk(120, b"<html>proxy error</html>\n"),
         chunk(400, line(done())),
     ],
-    err("protocol_error"),
+    err("invalid_stream"),
 )
 
 
@@ -303,16 +303,20 @@ case(
 
 
 def run_record(run_id: str, **overrides) -> dict:
+    """An ``attempt`` record in the run-v1 shape used by ``llmbench.storage``."""
     r = {
         "schema_version": "run-v1",
+        "record_type": "attempt",
         "run_id": run_id,
         "experiment_id": "exp-fixture",
         "attempt_index": 0,
         "phase": "measure",
         "started_at_utc": "2026-12-13T00:00:00Z",
         "status": "ok",
-        "error_code": None,
+        "metric_definition_version": "ollama-stream-v1",
+        "comparison": {},
         "metrics": {"ttft_ms": 120.0, "e2e_ms": 900.0, "decode_tps": 50.0},
+        "missing_reasons": {},
     }
     r.update(overrides)
     return r
@@ -328,7 +332,7 @@ STORAGE = {
         {"valid": True, "records": 2},
     ),
     "duplicate_run_id.jsonl": (
-        jl(run_record("r1"), run_record("r1", attempt_index=1)),
+        jl(run_record("r1"), run_record("r1")),
         {"valid": False, "error": "duplicate_run_id", "line": 2},
     ),
     "partial_last_line.jsonl": (
@@ -340,13 +344,11 @@ STORAGE = {
         {"valid": False, "error": "unknown_schema_version", "line": 1},
     ),
     "nan_metric.jsonl": (
-        '{"schema_version": "run-v1", "run_id": "r1", "experiment_id": "exp-fixture", '
-        '"attempt_index": 0, "phase": "measure", "started_at_utc": "2026-12-13T00:00:00Z", '
-        '"status": "ok", "error_code": null, "metrics": {"ttft_ms": NaN}}\n',
+        json.dumps(run_record("r1", metrics={"ttft_ms": float("nan"), "e2e_ms": 900.0})) + "\n",
         {"valid": False, "error": "non_finite_metric", "line": 1},
     ),
     "negative_metric.jsonl": (
-        jl(run_record("r1", metrics={"ttft_ms": -1.0})),
+        jl(run_record("r1", metrics={"ttft_ms": -1.0, "e2e_ms": 900.0})),
         {"valid": False, "error": "negative_metric", "line": 1},
     ),
     "utf8_bom.jsonl": (

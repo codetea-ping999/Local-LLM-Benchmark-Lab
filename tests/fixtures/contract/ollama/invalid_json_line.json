@@ -18,7 +18,7 @@
   ],
   "expected": {
     "status": "error",
-    "error_code": "protocol_error",
+    "error_code": "invalid_stream",
     "metrics": {
       "e2e_ms": null
     }
