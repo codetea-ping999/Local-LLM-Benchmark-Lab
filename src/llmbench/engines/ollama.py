@@ -172,6 +172,9 @@ class OllamaAdapter:
                 try:
                     chunk = json.loads(line.decode("utf-8"))
                 except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    if not line.endswith(b"\n"):
+                        # EOF in the middle of a line: the connection dropped mid-chunk.
+                        raise EngineError("incomplete_stream", "stream ended mid-line") from exc
                     raise EngineError("invalid_stream", "stream contained invalid NDJSON") from exc
                 if not isinstance(chunk, dict):
                     raise EngineError("invalid_stream", "stream chunk is not an object")
