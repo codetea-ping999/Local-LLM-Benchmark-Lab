@@ -1,0 +1,22 @@
+{
+  "id": "ndjson_error",
+  "description": "Server sends {\"error\": ...} mid-stream: engine error, message not stored verbatim.",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 100,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAieCJ9Cg=="
+    },
+    {
+      "t_ms": 150,
+      "data_b64": "eyJlcnJvciI6ICJtb2RlbCBydW5uZXIgaGFzIHVuZXhwZWN0ZWRseSBzdG9wcGVkIn0K"
+    }
+  ],
+  "expected": {
+    "status": "error",
+    "error_code": "engine_error",
+    "metrics": {
+      "e2e_ms": null
+    }
+  }
+}

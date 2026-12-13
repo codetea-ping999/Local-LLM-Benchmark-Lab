@@ -1,0 +1,36 @@
+{
+  "id": "leading_empty_chunk",
+  "description": "An empty response chunk arrives first; TTFT is the first NON-empty chunk.",
+  "request_sent_ms": 0,
+  "chunks": [
+    {
+      "t_ms": 50,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiIn0K"
+    },
+    {
+      "t_ms": 130,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMFoiLCAiZG9uZSI6IGZhbHNlLCAicmVzcG9uc2UiOiAiQSJ9Cg=="
+    },
+    {
+      "t_ms": 700,
+      "data_b64": "eyJtb2RlbCI6ICJmaXh0dXJlLW1vZGVsOjFiIiwgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0xM1QwMDowMDowMVoiLCAicmVzcG9uc2UiOiAiIiwgImRvbmUiOiB0cnVlLCAiZG9uZV9yZWFzb24iOiAic3RvcCIsICJ0b3RhbF9kdXJhdGlvbiI6IDI1MDAwMDAwMDAsICJsb2FkX2R1cmF0aW9uIjogMzAwMDAwMDAwLCAicHJvbXB0X2V2YWxfY291bnQiOiA0MCwgInByb21wdF9ldmFsX2R1cmF0aW9uIjogMjAwMDAwMDAwLCAiZXZhbF9jb3VudCI6IDUwLCAiZXZhbF9kdXJhdGlvbiI6IDEwMDAwMDAwMDB9Cg=="
+    }
+  ],
+  "expected": {
+    "status": "ok",
+    "stop_reason": "stop",
+    "error_code": null,
+    "response_text": "A",
+    "thinking_text": "",
+    "metrics": {
+      "ttft_ms": 130,
+      "first_visible_ms": 130,
+      "e2e_ms": 700,
+      "load_ms": 300.0,
+      "prompt_tokens": 40,
+      "output_tokens": 50,
+      "prefill_tps": 200.0,
+      "decode_tps": 50.0
+    }
+  }
+}
