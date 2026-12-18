@@ -132,7 +132,7 @@ class OllamaAdapter:
         )
 
     # -- measurement ---------------------------------------------------------------
-    def measure(self, request: dict, timeout_s: float, clock=time.monotonic) -> StreamObservation:
+    def measure(self, request: dict, timeout_s: float, clock=time.perf_counter) -> StreamObservation:
         """Stream one /api/generate request and timestamp the chunks.
 
         Raises :class:`EngineError` on HTTP errors, NDJSON error objects, malformed or

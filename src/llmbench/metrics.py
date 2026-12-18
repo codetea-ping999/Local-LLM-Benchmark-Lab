@@ -25,7 +25,7 @@ RAW_COUNTERS = (
 
 @dataclass
 class StreamObservation:
-    """Client-side timestamps (monotonic seconds) of one streamed request."""
+    """Client-side timestamps (seconds from a monotonic high-resolution clock) of one streamed request."""
 
     sent_at: float
     first_chunk_at: float | None = None  # first non-empty thinking or response
