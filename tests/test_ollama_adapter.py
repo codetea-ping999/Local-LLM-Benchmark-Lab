@@ -1,5 +1,6 @@
 import json
 import socket
+import time
 import unittest
 
 from llmbench.engines.base import EngineError
@@ -124,6 +125,14 @@ class AdapterTest(unittest.TestCase):
         ps = self.adapter.running_models()
         self.assertEqual(ps[0]["size_vram"], 5)
         self.assertEqual(json.loads(json.dumps(ps)), ps)
+
+
+class DefaultClockTest(unittest.TestCase):
+    def test_default_clock_has_sub_millisecond_resolution(self):
+        # On Windows with Python <= 3.12, time.monotonic() is GetTickCount64 (15.625 ms steps),
+        # which quantises ttft_ms / e2e_ms. The adapter must default to a high-resolution clock.
+        default_clock = OllamaAdapter.measure.__defaults__[-1]
+        self.assertLess(time.get_clock_info(default_clock.__name__).resolution, 1e-3)
 
 
 if __name__ == "__main__":
