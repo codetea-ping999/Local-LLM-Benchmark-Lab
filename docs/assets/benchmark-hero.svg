@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Local LLM Benchmark Lab — Measure, compare, reproduce</title>
+  <desc id="desc">Conceptual pipeline from local Ollama through repeatable trials into JSONL and comparable results. No benchmark values shown.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1422"/><stop offset="1" stop-color="#172C3D"/></linearGradient>
+  </defs>
+  <rect width="1200" height="500" rx="26" fill="url(#bg)"/>
+  <g fill="none" stroke="#47677B" opacity=".25"><path d="M0 376H1200M0 414H1200M0 452H1200M0 490H1200"/><path d="M780 0V500M820 0V500M860 0V500M900 0V500M940 0V500M980 0V500M1020 0V500M1060 0V500M1100 0V500M1140 0V500M1180 0V500"/></g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="56" y="42" width="143" height="30" rx="15" fill="#193C3D" stroke="#438D83"/>
+    <text x="127.5" y="62" text-anchor="middle" fill="#B7F2D8" font-size="14" font-weight="700" letter-spacing="1.8">CODETEA / LAB</text>
+    <text x="56" y="136" font-size="54" fill="#F5FAFC" font-weight="700">Local LLM Benchmark Lab</text>
+    <text x="58" y="184" font-size="24" fill="#ADC0CF">Measure performance. Compare like for like. Reproduce the run.</text>
+    <g>
+      <rect x="56" y="232" width="250" height="144" rx="16" fill="#132734" stroke="#3D6B74"/>
+      <circle cx="87" cy="263" r="10" fill="#58D6AE"/><path d="M82 263h10m-5-5v10" stroke="#0B292B" stroke-width="2"/>
+      <text x="108" y="269" font-size="17" fill="#B7F2D8" font-weight="700">01 / INSPECT</text>
+      <text x="77" y="311" font-size="25" fill="#F5FAFC" font-weight="700">Local Ollama</text>
+      <text x="77" y="341" font-size="17" fill="#ADC0CF">Model + environment</text>
+      <rect x="326" y="232" width="250" height="144" rx="16" fill="#132734" stroke="#3D6B74"/>
+      <circle cx="357" cy="263" r="10" fill="#58D6AE"/><path d="M352 263l3 3 6-6" fill="none" stroke="#0B292B" stroke-width="2"/>
+      <text x="378" y="269" font-size="17" fill="#B7F2D8" font-weight="700">02 / MEASURE</text>
+      <text x="347" y="311" font-size="25" fill="#F5FAFC" font-weight="700">Repeated trials</text>
+      <text x="347" y="341" font-size="17" fill="#ADC0CF">Warm-up + latency + TPS</text>
+      <rect x="596" y="232" width="250" height="144" rx="16" fill="#132734" stroke="#3D6B74"/>
+      <circle cx="627" cy="263" r="10" fill="#58D6AE"/><path d="M623 259h8m-8 4h8m-8 4h8" stroke="#0B292B" stroke-width="2"/>
+      <text x="648" y="269" font-size="17" fill="#B7F2D8" font-weight="700">03 / RECORD</text>
+      <text x="617" y="311" font-size="25" fill="#F5FAFC" font-weight="700">JSONL evidence</text>
+      <text x="617" y="341" font-size="17" fill="#ADC0CF">Settings + model digest</text>
+      <rect x="866" y="232" width="278" height="144" rx="16" fill="#183839" stroke="#58D6AE" stroke-width="2"/>
+      <circle cx="897" cy="263" r="10" fill="#58D6AE"/><path d="M892 267v-5m5 5v-9m5 9v-12" stroke="#0B292B" stroke-width="2"/>
+      <text x="918" y="269" font-size="17" fill="#B7F2D8" font-weight="700">04 / COMPARE</text>
+      <text x="887" y="311" font-size="25" fill="#F5FAFC" font-weight="700">Matched groups</text>
+      <text x="887" y="341" font-size="17" fill="#ADC0CF">Median · P95 · success rate</text>
+      <g stroke="#58D6AE" stroke-width="2.5" fill="none"><path d="M307 304h17m-5-5 5 5-5 5M577 304h17m-5-5 5 5-5 5M847 304h17m-5-5 5 5-5 5"/></g>
+    </g>
+    <path d="M56 414H1144" stroke="#3D5868"/>
+    <text x="56" y="449" font-size="17" fill="#ADC0CF">Python CLI · Loopback only · No automatic model downloads</text>
+    <text x="1144" y="449" text-anchor="end" font-size="15" letter-spacing="1" fill="#B7F2D8">PHASE 0 · MIT</text>
+  </g>
+</svg>
